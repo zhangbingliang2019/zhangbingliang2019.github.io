@@ -56,7 +56,7 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{entry.key}}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{entry.key}}" class="{% if site.enable_publication_thumbnails %}col-sm-10{% else %}col-sm-12{% endif %}">
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
@@ -70,48 +70,41 @@
 
       {% assign has_co_first = false %}
       {%- for author in entry.author_array limit: author_array_limit -%}
-        {% assign author_is_self = false %}
-        {% assign author_is_co_first = false %}
-        {% if author.last contains '*' %}
-          {% assign author_is_co_first = true %}
-          {% assign has_co_first = true %}
-        {% endif %}
-        {%- assign author_last_name = author.last | remove: '¶' | remove: '&' | remove: '*' | remove: '†' | remove: '^' -%}
-        {% if site.scholar.last_name contains author_last_name %}
-          {% if site.scholar.first_name contains author.first %}
-            {% assign author_is_self = true %}
-          {% endif %}
+        {%- assign author_is_self = false -%}
+        {%- assign author_is_co_first = false -%}
+        {%- if author.last contains '*' -%}
+          {%- assign author_is_co_first = true -%}
+          {%- assign has_co_first = true -%}
         {%- endif -%}
-        {% assign coauthor_url = null %}
+        {%- assign author_last_name = author.last | remove: '¶' | remove: '&' | remove: '*' | remove: '†' | remove: '^' -%}
+        {%- if site.scholar.last_name contains author_last_name -%}
+          {%- if site.scholar.first_name contains author.first -%}
+            {%- assign author_is_self = true -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- assign coauthor_url = null -%}
         {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
-        {% if site.data.coauthors[clean_last_name] %}
+        {%- if site.data.coauthors[clean_last_name] -%}
           {%- for coauthor in site.data.coauthors[clean_last_name] -%}
-            {% if coauthor.firstname contains author.first %}
+            {%- if coauthor.firstname contains author.first -%}
               {%- assign coauthor_url = coauthor.url -%}
-              {% break %}
-            {% endif %}
-          {% endfor %}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
         {%- endif -%}
 
         {%- if forloop.length > 1 -%}
-          {% if forloop.first == false %},&nbsp;{% endif %}
-          {%- if forloop.last and author_array_limit == author_array_size %}and&nbsp;{% endif -%}
-        {% endif %}
+          {%- if forloop.first == false -%},&nbsp;{%- endif -%}
+          {%- if forloop.last and author_array_limit == author_array_size -%}and&nbsp;{%- endif -%}
+        {%- endif -%}
         {%- if author_is_self -%}
-          <em>
-            {{- author.first }}
-            {{ author_last_name -}}
-          </em>{%- if author_is_co_first -%}<sup>*</sup>{%- endif -%}
+          <em>{{ author.first }} {{ author_last_name }}</em>{%- if author_is_co_first -%}<sup>*</sup>{%- endif -%}
         {%- else -%}
           {%- if coauthor_url -%}
-            <a href="{{coauthor_url}}">
-              {{- author.first }}
-              {{ author_last_name -}}
-            </a>{%- if author_is_co_first -%}<sup>*</sup>{%- endif -%}
+            <a href="{{ coauthor_url }}">{{ author.first }} {{ author_last_name }}</a>{%- if author_is_co_first -%}<sup>*</sup>{%- endif -%}
           {%- else -%}
-            {{- author.first }}
-            {{ author_last_name -}}{%- if author_is_co_first -%}<sup>*</sup>{%- endif -%}
-          {% endif %}
+            {{- author.first }} {{ author_last_name -}}{%- if author_is_co_first -%}<sup>*</sup>{%- endif -%}
+          {%- endif -%}
         {%- endif -%}
       {% endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
@@ -182,13 +175,14 @@
       {% include hook/bib.liquid %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% capture periodical %}{{ entrytype | strip }}{% if entrytype_text != "" and entryyear != "" %},{% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% assign entry_note = entry.note | strip %}
+    {% if entry_note != "" %}
+      <div class="note">{{ entry_note }}</div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">

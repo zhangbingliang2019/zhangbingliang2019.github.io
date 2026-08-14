@@ -670,18 +670,37 @@ footer.sticky-bottom {
     margin-top: 0;
 
     li {
-      margin-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--global-divider-color);
+
+      &:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
 
       .preview {
+        border-radius: 6px;
       }
 
       .abbr {
         margin-bottom: 1.0rem;
 
+        @media (max-width: 575.98px) {
+          max-width: 240px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
         abbr {
           display: inline-block;
           background-color: var(--global-theme-color);
-          margin-bottom: 1.0rem;
+          margin-bottom: 0.5rem;
+          font-size: 0.72rem;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          padding: 0.35rem 0.5rem;
 
           a {
             color: white;
@@ -699,10 +718,14 @@ footer.sticky-bottom {
       }
 
       .title {
-        font-weight: bolder;
+        font-weight: 600;
+        line-height: 1.35;
+        margin-bottom: 0.15rem;
       }
 
       .author {
+        line-height: 1.55;
+
         a {
           border-bottom: 1px dashed var(--global-theme-color);
 
@@ -730,20 +753,38 @@ footer.sticky-bottom {
       }
 
       .co-first-note {
-        font-size: 0.875rem;
+        font-size: 0.8rem;
         color: var(--global-text-color-light);
-        margin-top: 2px;
+        margin-top: 0;
+      }
+
+      .periodical {
+        font-size: 0.9rem;
+        line-height: 1.45;
+        color: var(--global-text-color-light);
+      }
+
+      .note {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        color: var(--global-text-color-light);
       }
 
       .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-top: 0.6rem;
+
         a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
+          color: var(--global-text-color-light);
+          border: 1px solid var(--global-divider-color);
+          border-radius: 4px;
+          font-size: 0.72rem;
+          font-weight: 500;
+          line-height: 1.5;
+          padding: 0.2rem 0.6rem;
+          margin: 0;
 
           &:hover {
             color: var(--global-theme-color);
