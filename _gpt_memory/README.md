@@ -1,6 +1,6 @@
 # Website maintenance
 
-The public site is [zhangbingliang2019.github.io](https://zhangbingliang2019.github.io/). The Jekyll/al-folio source lives on `jekyll`. A GitHub Actions workflow builds and publishes that branch. `site` holds the last branch-based release for rollback. `main` holds a legacy version.
+The public site is [zhangbingliang2019.github.io](https://zhangbingliang2019.github.io/). The Jekyll/al-folio source lives on `jekyll`. A GitHub Actions workflow builds and publishes that branch. `site` holds the last branch-based release for rollback. `main` holds a legacy version. Its old Pages workflow is disabled in GitHub Actions.
 
 | Change | Source |
 | --- | --- |
@@ -16,6 +16,8 @@ The standalone CV is in the sibling `CV_BingliangZhang/` directory. Work from it
 ## Preview and release
 
 Use the checked-in Gemfile and lockfile with Bundler. The site was verified locally with Ruby 3.1.2 and ImageMagick.
+
+On Ubuntu, CI uses a newer RubyGems release so Bundler resolves the `sass-embedded` Linux packages with their `-gnu` platform suffix.
 
 ```bash
 bundle check
