@@ -1,0 +1,82 @@
+name: Publish website
+
+on:
+  push:
+    branches: [jekyll]
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publishing_source: ${{ steps.pages.outputs.build_type }}
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        with:
+          ruby-version: '3.1.2'
+          bundler-cache: true
+
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y imagemagick
+
+      - name: Build and check Jekyll site
+        run: |
+          PAGES_OUTPUT_DIR="$RUNNER_TEMP/pages-site"
+          bundle exec jekyll build --destination "$PAGES_OUTPUT_DIR"
+          for path in index.html publications/index.html cv/index.html news/index.html sitemap.xml assets/img/prof_pic-480.webp; do
+            if [ ! -s "$PAGES_OUTPUT_DIR/$path" ]; then
+              echo "::error::Missing generated file: $path"
+              exit 1
+            fi
+          done
+          cmp assets/pdf/CV_BingliangZhang.pdf "$PAGES_OUTPUT_DIR/assets/pdf/CV_BingliangZhang.pdf"
+          grep -Fq 'Sitemap: https://zhangbingliang2019.github.io/sitemap.xml' "$PAGES_OUTPUT_DIR/robots.txt"
+          for path in AGENTS.md _gpt_memory _site; do
+            if [ -e "$PAGES_OUTPUT_DIR/$path" ]; then
+              echo "::error::Excluded source path appears in the site: $path"
+              exit 1
+            fi
+          done
+
+      - name: Read Pages publishing source
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          printf 'build_type=%s\n' "$build_type" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/pages-site
+
+  deploy:
+    if: needs.build.outputs.publishing_source == 'workflow'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy

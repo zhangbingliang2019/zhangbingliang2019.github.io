@@ -1,6 +1,6 @@
 # Website maintenance
 
-The public site is [zhangbingliang2019.github.io](https://zhangbingliang2019.github.io/). The Jekyll/al-folio source lives on `jekyll`. GitHub Pages deployment records identify `site` as the generated branch. `main` holds a legacy version. GitHub Pages settings and recent deployments are authoritative if the release process changes.
+The public site is [zhangbingliang2019.github.io](https://zhangbingliang2019.github.io/). The Jekyll/al-folio source lives on `jekyll`. A GitHub Actions workflow builds and publishes that branch. `site` holds the last branch-based release for rollback. `main` holds a legacy version.
 
 | Change | Source |
 | --- | --- |
@@ -25,6 +25,8 @@ JEKYLL_ENV=production bundle exec jekyll build --destination /tmp/bingliang-webs
 
 Use a fresh destination for a release. A full build can take several minutes while rendering the blog and related-post index. Check the homepage, Publications, News, and CV at desktop and phone widths, in both themes. Verify the selected paper order, publication and PDF links, and generated canonical URLs and sitemap against the production domain. The output should exclude `AGENTS.md`, `_gpt_memory/`, and any nested `_site/` copy.
 
-Review the generated diff in a separate checkout of the current Pages branch and use a normal fast-forward push. The legacy `bin/deploy` script uses destructive branch replacement and force-pushes. Verify the GitHub Pages deployment and its public output after the push.
+Push the reviewed source changes to `jekyll`. The [Publish website workflow](../.github/workflows/publish-pages.yml) runs Bundler and ImageMagick on Ubuntu, checks the generated site, then uploads and deploys only the generated artifact. The `github-pages` deployment environment allows the `jekyll` branch. Check the [Actions run](https://github.com/zhangbingliang2019/zhangbingliang2019.github.io/actions) and the public site after pushing.
+
+For a content rollback, revert the source commit on `jekyll` and push. If the publishing workflow itself needs to be bypassed, set the Pages source to **Deploy from a branch** and select `site` and `/`. The workflow continues to build on pushes while branch publishing is selected, and it only deploys when Pages is set to **GitHub Actions**.
 
 Keep only public information in this directory. Jekyll excludes it from the generated website, and the source branch is public.
