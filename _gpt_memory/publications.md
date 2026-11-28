@@ -13,3 +13,5 @@ The homepage features **SpeeDiff**, **DAPS**, and **STeP** in that order. Public
 | Simmer | NeurIPS 2026. [Conference listing](https://neurips.cc/virtual/2026/poster/154316) |
 
 After changing a paper, verify the site bibliography and the compiled CV side by side. Keep the existing biography, advising, and experience facts unless their updates have been verified independently.
+
+For accepted papers, the row displays the venue and the Publications section heading conveys acceptance.

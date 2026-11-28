@@ -133,7 +133,7 @@
       <div class="periodical">{{ periodical }}</div>
     {% endif %}
     {% assign entry_note = entry.note | strip %}
-    {% if entry_note != "" %}
+    {% if entry_note != "" and entry_note != "Accepted for publication" %}
       <div class="note">{{ entry_note }}</div>
     {% endif %}
 
