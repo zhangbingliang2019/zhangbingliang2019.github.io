@@ -1,4 +1,10 @@
 {% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' %}
+{% assign image_url = include.path | relative_url %}
+{% assign version_query = '' %}
+{% if include.cache_bust %}
+  {% assign image_url = image_url | bust_file_cache %}
+  {% assign version_query = image_url | split: '?' | last | prepend: '?' %}
+{% endif %}
 
 <figure
   {% if include.slot %}
@@ -14,7 +20,7 @@
     {% if site.imagemagick.enabled %}
       <source
         class="responsive-img-srcset"
-        srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{i}}w,{% endfor %}"
+        srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp{{ version_query }} {{i}}w,{% endfor %}"
         {% if include.sizes %}
           sizes="{{include.sizes}}"
         {% else %}
@@ -24,7 +30,7 @@
       >
     {% endif %}
     <img
-      src="{% if include.cache_bust %}{{ include.path | relative_url | bust_file_cache }}{% else %}{{ include.path | relative_url }}{% endif %}"
+      src="{{ image_url }}"
       {% if include.class %}
         class="{{ include.class }}"
       {% endif %}

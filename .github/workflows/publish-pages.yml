@@ -40,6 +40,10 @@ jobs:
       - name: Build and check Jekyll site
         run: |
           PAGES_OUTPUT_DIR="$RUNNER_TEMP/pages-site"
+          if [ "$(identify -format '%m' assets/img/prof_pic.jpg)" != 'JPEG' ]; then
+            echo "::error::Homepage portrait must be a JPEG. The Ubuntu converter can render JPEG 2000 colors incorrectly."
+            exit 1
+          fi
           bundle exec jekyll build --destination "$PAGES_OUTPUT_DIR"
           for path in index.html publications/index.html cv/index.html news/index.html sitemap.xml assets/img/prof_pic-480.webp; do
             if [ ! -s "$PAGES_OUTPUT_DIR/$path" ]; then

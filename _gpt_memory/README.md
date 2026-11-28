@@ -19,6 +19,8 @@ Use the checked-in Gemfile and lockfile with Bundler. The site was verified loca
 
 On Ubuntu, CI uses a newer RubyGems release so Bundler resolves the `sass-embedded` Linux packages with their `-gnu` platform suffix.
 
+Use a standard sRGB JPEG for the homepage portrait and check its generated WebPs. Ubuntu's converter produced a color cast when the old portrait contained JPEG 2000 data under a `.jpg` filename.
+
 ```bash
 bundle check
 bundle exec jekyll serve --destination /tmp/bingliang-website-preview
