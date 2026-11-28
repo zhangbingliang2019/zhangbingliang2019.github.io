@@ -2,9 +2,11 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
+  <header class="post-header{% if page.academic %} academic-page-heading{% endif %}">
+    <h1 class="{% if page.academic %}academic-title{% else %}post-title{% endif %}">{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="post-description">{{ page.description }}</p>
+    {% endif %}
   </header>
 
   <article>

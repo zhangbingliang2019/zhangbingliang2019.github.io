@@ -2,29 +2,59 @@
   title={SpeeDiff: Scalable Pixel-Anchored End-to-End Latent Diffusion Model},
   author={Zhang, Bingliang and Chu, Wenda and Li, Yizhuo and Yang, Linjie and Yue, Yisong and Bouman, Katherine L. and Song, Yang and Guo, Qiushan},
   booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages={35893--35903},
   year={2026},
   bibtex_show={true},
   tag1={CVPR},
+  arxiv={2610.36419},
   abstract={We present Scalable Pixel-anchored End-to-end Diffusion (SpeeDiff), a latent diffusion method that jointly trains the VAE and the diffusion model from scratch. In principle, joint training allows the diffusion loss gradient to directly guide the VAE encoder, encouraging the formation of a generation-friendly latent space and potentially yielding faster convergence than the conventional two-stage approach with a pretrained frozen VAE. However, a naive end-to-end implementation severely degrades performance, as unrestricted backpropagation of the diffusion loss leads to latent space collapse. Our main technical contribution is a simple yet effective Tweedie Pixel Reconstruction (TPR) loss, which provides additional pixel-level feedback by decoding a predicted clean latent from an intermediate noisy state using Tweedie's formula, thereby alleviating collapse. Furthermore, our method enables jointly scaling a fully transformer-based architecture and enhances representation alignment within the end-to-end framework. Our SpeeDiff-XL model achieves over 140× and 61× faster training compared to Vanilla SiT and REPA, respectively, while attaining an FID of 1.50 without guidance on ImageNet 256×256 generation. With a more efficient 32× compressed VAE, our model further reaches an FID of 1.53 without guidance on ImageNet 512×512 generation.},
   pdf={https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_SpeeDiff_Scalable_Pixel-Anchored_End-to-End_Latent_Diffusion_Model_CVPR_2026_paper.pdf},
-  preview={speediff.png},
-  selected={true}
+  preview={speediff.png}
 }
 
 
-@article{zhang2025step,
-  title={STeP: A General and Scalable Framework for Solving Video Inverse Problems with Spatiotemporal Diffusion Priors},
-  author={Zhang*, Bingliang and Wu*, Zihui and Feng, Berthy T. and Song, Yang and Yue, Yisong and Bouman, Katherine L.},
-  journal={arXiv preprint arXiv:2504.07549},
-  year={2025},
+@inproceedings{zhang2026simmer,
+  title={Simmer: A Scalable Pretraining Recipe for Video-Text Encoders},
+  author={Zhang*, Bingliang and Chu*, Wenda and Li*, Albert H. and Sui, Yuan and Zheng, Hongkai and Stiles, Sophia and Hargenrader, Kailen and Yue, Yisong and Talukder, Sabera},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2026},
+  tag1={NeurIPS},
+  abstract={Simmer trains video-text encoders using diverse synthetic captions and a multi-vector contrastive objective. A cooldown phase with dense human-sourced captions improves performance across video-text tasks.},
+  url_label={Conference},
+  url={https://neurips.cc/virtual/2026/poster/154316}
+}
+
+@inproceedings{pmlr-v306-chu26b,
+  title={End-to-End Autoregressive Image Generation with {1D} Semantic Tokenizer},
+  author={Chu, Wenda and Zhang, Bingliang and Han, Jiaqi and Li, Yizhuo and Yang, Linjie and Yue, Yisong and Guo, Qiushan},
+  booktitle={Proceedings of the 43rd International Conference on Machine Learning},
+  pages={20707--20721},
+  year={2026},
+  volume={306},
+  series={Proceedings of Machine Learning Research},
+  publisher={PMLR},
   bibtex_show={true},
-  tag1={arXiv},
+  tag1={ICML},
+  presentation={Spotlight},
+  abstract={EOSTok jointly trains a one-dimensional visual tokenizer with an autoregressive image generator and uses image generation feedback to improve the tokenizer.},
+  url_label={Proceedings},
+  url={https://proceedings.mlr.press/v306/chu26b.html},
+  html={https://arxiv.org/html/2605.00503}
+}
+
+@article{zhang2025step,
+  title={{STeP}: Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors},
+  author={Zhang*, Bingliang and Wu*, Zihui and Feng, Berthy T. and Song, Yang and Yue, Yisong and Bouman, Katherine L.},
+  journal={Transactions on Machine Learning Research},
+  note={Accepted for publication},
+  tag1={TMLR},
+  arxiv={2504.07549},
+  eprint={2504.07549},
+  archivePrefix={arXiv},
   abstract={Reconstructing spatially and temporally coherent videos from time-varying measurements is a fundamental challenge in many scientific domains. A major difficulty arises from the sparsity of measurements, which hinders accurate recovery of temporal dynamics. Existing image diffusion-based methods rely on extracting temporal consistency directly from measurements, limiting their effectiveness on scientific tasks with high spatiotemporal uncertainty. We address this difficulty by proposing a plug-and-play framework that incorporates a learned spatiotemporal diffusion prior. Due to its plug-and-play nature, our framework can be flexibly applied to different video inverse problems without the need for task-specific design and temporal heuristics. We further demonstrate that a spatiotemporal diffusion model can be trained efficiently with limited video data. We validate our approach on two challenging scientific video reconstruction tasks: black hole video reconstruction and dynamic MRI. While baseline methods struggle to provide temporally coherent reconstructions, our approach achieves significantly improved recovery of the spatiotemporal structure of the underlying ground truth videos.},
   code={https://github.com/zhangbingliang2019/STeP},
-  pdf={https://arxiv.org/pdf/2504.07549},
   website={https://zhangbingliang2019.github.io/STeP/},
-  preview={step.png},
-  selected={true}
+  preview={step.png}
 }
 
 
@@ -35,34 +65,34 @@
   pages={20895--20905},
   year={2025},
   bibtex_show={true},
-    tag1={CVPR (Oral)},
+  tag1={CVPR},
+  presentation={Oral},
   abstract={Diffusion models have recently achieved success in solving Bayesian inverse problems with learned data priors. Current methods build on top of the diffusion sampling process, where each denoising step makes small modifications to samples from the previous step. However, this process struggles to correct errors from earlier sampling steps, leading to worse performance in complicated nonlinear inverse problems, such as phase retrieval. To address this challenge, we propose a new method called Decoupled Annealing Posterior Sampling (DAPS) that relies on a novel noise annealing process. Specifically, we decouple consecutive steps in a diffusion sampling trajectory, allowing them to vary considerably from one another while ensuring their time-marginals anneal to the true posterior as we reduce noise levels. This approach enables the exploration of a larger solution space, improving the success rate for accurate reconstructions. We demonstrate that DAPS significantly improves sample quality and stability across multiple image restoration tasks, particularly in complicated nonlinear inverse problems.},
   code={https://github.com/zhangbingliang2019/DAPS},
   pdf={https://arxiv.org/pdf/2407.01521},
   website={https://daps-inverse-problem.github.io/},
-  preview={daps.png},
-  selected={true}
+  preview={daps.png}
 }
 
 
 @inproceedings{zhenginversebench,
-  title={InverseBench: Benchmarking Plug-and-Play Diffusion Models for Scientific Inverse Problems},
-  author={Zheng*, Hongkai and Chu*, Wenda and Zhang*, Bingliang and Wu*, Zihui and Wang, Austin and Feng, Berthy and Zou, Caifeng and Sun, Yu and Kovachki, Nikola Borislavov and Ross, Zachary E and others},
+  title={{InverseBench}: Benchmarking Plug-and-Play Diffusion Priors for Inverse Problems in Physical Sciences},
+  author={Zheng*, Hongkai and Chu*, Wenda and Zhang*, Bingliang and Wu*, Zihui and Wang, Austin and Feng, Berthy T. and Zou, Caifeng and Sun, Yu and Kovachki, Nikola and Ross, Zachary E. and Bouman, Katherine L. and Yue, Yisong},
   booktitle={The Thirteenth International Conference on Learning Representations},
   year={2025},
   bibtex_show={true},
-   tag1={ICLR (Spotlight)},
+  tag1={ICLR},
+  presentation={Spotlight},
   abstract={Plug-and-play diffusion models have emerged as a promising research direction for solving inverse problems. However, current studies primarily focus on natural image restoration, leaving the performance of these algorithms in scientific inverse problems largely unexplored. To address this gap, we introduce InverseBench, a framework that evaluates diffusion models across five distinct scientific inverse problems. These problems present unique structural challenges that differ from existing benchmarks, arising from critical scientific applications such as optical tomography, medical imaging, black hole imaging, seismology, and fluid dynamics. With InverseBench, we benchmark 14 inverse problem algorithms that use plug-and-play diffusion models against strong, domain-specific baselines, offering valuable new insights into the strengths and weaknesses of existing algorithms.},
   code={https://github.com/devzhk/InverseBench},
   pdf={https://openreview.net/pdf?id=U3PBITXNG6},
   website={https://devzhk.github.io/InverseBench/},
-  preview={inv-bench.png},
-  selected={true}
+  preview={inv-bench.png}
 }
 
 @article{wu2024principled,
   title={Principled probabilistic imaging using diffusion models as plug-and-play priors},
-  author={Wu, Zihui and Sun, Yu and Chen, Yifan and Zhang, Bingliang and Yue, Yisong and Bouman, Katherine},
+  author={Wu, Zihui and Sun, Yu and Chen, Yifan and Zhang, Bingliang and Yue, Yisong and Bouman, Katherine L.},
   journal={Advances in Neural Information Processing Systems},
   volume={37},
   pages={118389--118427},
@@ -73,8 +103,7 @@
   code={https://github.com/zihuiwu/PnP-DM-public},
   pdf={https://arxiv.org/pdf/2405.18782},
   website={https://imaging.cms.caltech.edu/pnpdm/},
-  preview={pnpdm.png},
-  selected={true}
+  preview={pnpdm.png}
 }
 
 @inproceedings{kumari2023multi,
@@ -89,8 +118,7 @@
   code={https://github.com/adobe-research/custom-diffusion},
   pdf={https://arxiv.org/pdf/2212.04488},
   website={https://www.cs.cmu.edu/\~{}custom-diffusion/},
-  preview={custom-diffusion.png},
-  selected={true}
+  preview={custom-diffusion.png}
 }
 
 @inproceedings{kumari2023ablating,
@@ -105,18 +133,17 @@
   code={https://github.com/nupurkmr9/concept-ablation},
   pdf={https://arxiv.org/pdf/2303.13516},
   website={https://www.cs.cmu.edu/\~{}concept-ablation/},
-  preview={concept-ablation.png},
-  selected={true}
+  preview={concept-ablation.png}
 }
 
 @inproceedings{zhou2021continuously,
   title={Continuously Discovering Novel Strategies via Reward-Switching Policy Optimization},
-  author={Zhou, Zihan and Fu, Wei and Zhang, Bingliang and Wu, Yi},
+  author={Zhou*, Zihan and Fu*, Wei and Zhang, Bingliang and Wu, Yi},
   booktitle={International Conference on Learning Representations},
-  year={2021},
+  year={2022},
   bibtex_show={true},
-   tag1={ICLR},
+  tag1={ICLR},
   abstract={We present Reward-Switching Policy Optimization (RSPO), a paradigm to discover diverse strategies in complex RL environments by iteratively finding novel policies that are both locally optimal and sufficiently different from existing ones. To encourage the learning policy to consistently converge towards a previously undiscovered local optimum, RSPO switches between extrinsic and intrinsic rewards via a trajectory-based novelty measurement during the optimization process. When a sampled trajectory is sufficiently distinct, RSPO performs standard policy optimization with extrinsic rewards. For trajectories with high likelihood under existing policies, RSPO utilizes an intrinsic diversity reward to promote exploration. Experiments show that RSPO is able to discover a wide spectrum of strategies in a variety of domains, ranging from single-agent particle-world tasks and MuJoCo continuous control to multi-agent stag-hunt games and StarCraftII challenges.},
-  pdf={https://arxiv.org/pdf/2204.02246},
+  pdf={https://openreview.net/pdf?id=hcQHRHKfN_},
   preview={diversity-rl.png}
 }

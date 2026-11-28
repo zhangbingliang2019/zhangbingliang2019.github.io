@@ -1,0 +1,544 @@
+// The academic pages share typography, spacing and colors across light and dark themes.
+.academic-page {
+  --academic-ink: #17252d;
+  --academic-muted: #4e606c;
+  --academic-accent: #075e5a;
+  --academic-accent-surface: #e8f2ef;
+  --academic-line: #dce4e7;
+  --academic-surface: #f3f7f8;
+  --academic-canvas: #fbfcfd;
+
+  --global-text-color: var(--academic-ink);
+  --global-text-color-light: var(--academic-muted);
+  --global-theme-color: var(--academic-accent);
+  --global-hover-color: var(--academic-accent);
+  --global-divider-color: var(--academic-line);
+  --global-bg-color: var(--academic-canvas);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.62;
+  font-weight: 400;
+
+  > main {
+    flex: 1 0 auto;
+    margin-block: clamp(2.25rem, 7vw, 4.75rem) clamp(3rem, 8vw, 6rem);
+    padding-inline: clamp(1.25rem, 4vw, 2.25rem);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--academic-accent);
+    outline-offset: 3px;
+  }
+
+  .navbar {
+    background: var(--academic-canvas);
+    border-bottom: 1px solid var(--academic-line);
+    box-shadow: none;
+
+    > .container {
+      padding-inline: clamp(1.25rem, 4vw, 2.25rem);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 0.92rem;
+    }
+
+    #light-toggle {
+      min-width: 2.5rem;
+      min-height: 2.25rem;
+      margin-inline-start: 0.25rem;
+
+      i {
+        margin: 0;
+        padding: 0;
+      }
+    }
+  }
+
+  footer.sticky-bottom {
+    margin-top: 0 !important;
+    border-top: 1px solid var(--academic-line);
+    background: var(--academic-canvas);
+    color: var(--academic-muted);
+    padding-block: 1.25rem;
+    font-size: 0.82rem;
+
+    > .container {
+      padding-inline: clamp(1.25rem, 4vw, 2.25rem);
+      color: inherit;
+    }
+
+    a {
+      color: var(--academic-accent);
+    }
+  }
+}
+
+html[data-theme="dark"] .academic-page {
+  --academic-ink: #e6eef1;
+  --academic-muted: #b3c2cb;
+  --academic-accent: #89d6c9;
+  --academic-accent-surface: #1b3939;
+  --academic-line: #33434a;
+  --academic-surface: #1d2a32;
+  --academic-canvas: #152128;
+}
+
+.academic-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.65rem, 7vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.academic-profile {
+  padding-bottom: clamp(2rem, 6vw, 3.75rem);
+  border-bottom: 1px solid var(--academic-line);
+}
+
+.academic-profile-with-portrait {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 3.75rem);
+  align-items: start;
+}
+
+.academic-intro,
+.publication-content {
+  min-width: 0;
+}
+
+.academic-subtitle,
+.academic-bio {
+  margin-top: 1.1rem;
+}
+
+.academic-subtitle {
+  font-size: 1.125rem;
+  color: var(--academic-muted);
+}
+
+.academic-bio {
+  max-width: 64ch;
+  font-size: 1rem;
+
+  p {
+    margin-bottom: 0.85rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--academic-line);
+    text-underline-offset: 0.16em;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.academic-portrait {
+  width: min(9rem, 100%);
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0.75rem;
+  }
+}
+
+.academic-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 1rem;
+  margin-top: 1.1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-underline-offset: 0.18em;
+  }
+}
+
+.academic-contact-note,
+.academic-portrait-note {
+  margin: 0.5rem 0 0;
+  color: var(--academic-muted);
+  font-size: 0.84rem;
+}
+
+.academic-section {
+  margin-top: clamp(2.35rem, 6.5vw, 4.25rem);
+}
+
+.academic-section-heading,
+.academic-cv-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+
+.academic-section-heading {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--academic-line);
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  a {
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-underline-offset: 0.18em;
+  }
+}
+
+.academic-page-heading {
+  margin-bottom: clamp(1.55rem, 5vw, 2.8rem);
+
+  .post-description {
+    margin-block: 0.75rem 0;
+    color: var(--academic-muted);
+    font-size: 1.05rem;
+  }
+}
+
+.academic-page .publications {
+  margin-top: 0;
+
+  h2 {
+    margin: 2.3rem 0 0;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--academic-line);
+    color: var(--academic-accent);
+    font-size: 1.12rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.publications {
+  margin-top: 2rem;
+
+  ol.bibliography {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol.bibliography > li + li {
+    border-top: 1px solid var(--global-divider-color);
+  }
+}
+
+.publication-entry {
+  display: grid;
+  gap: 0.9rem;
+  padding-block: 1.4rem;
+  scroll-margin-top: 4.5rem;
+  color: var(--global-text-color);
+
+  .title {
+    margin: 0 0 0.38rem;
+    font-size: 1.16rem;
+    line-height: 1.37;
+    font-weight: 700;
+    letter-spacing: -0.017em;
+    overflow-wrap: anywhere;
+  }
+
+  .author,
+  .note,
+  .periodical {
+    font-size: 0.91rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+  }
+
+  .author {
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--global-divider-color);
+      text-underline-offset: 0.15em;
+
+      &:hover {
+        color: var(--global-theme-color);
+        text-decoration-color: currentColor;
+      }
+    }
+
+    em {
+      font-style: normal;
+      font-weight: 700;
+    }
+  }
+
+  .co-first-note {
+    color: var(--global-text-color-light);
+    font-size: 0.82rem;
+    margin-top: 0.2rem;
+  }
+
+  .more-authors {
+    margin-inline: 0.2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--global-theme-color);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+
+  .periodical {
+    margin-top: 0.3rem;
+
+    em {
+      color: inherit;
+    }
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.65rem;
+  }
+}
+
+.publication-venue {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  margin-bottom: 0.43rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  font-weight: 650;
+
+  > span,
+  > a {
+    color: var(--global-theme-color);
+  }
+
+  .publication-distinction {
+    padding: 0.13em 0.55em;
+    border-radius: 0.25rem;
+    background: var(--academic-accent-surface, var(--global-code-bg-color));
+    font-size: 0.81rem;
+  }
+}
+
+.publication-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.34rem;
+  background: transparent;
+  color: var(--global-text-color-light);
+  font: inherit;
+  font-size: 0.87rem;
+  line-height: 1.3;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    color: var(--global-theme-color);
+    background: var(--academic-accent-surface, var(--global-code-bg-color));
+    border-color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.publication-preview {
+  align-self: start;
+  width: min(100%, 16.25rem);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.55rem;
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.12 / 1;
+    object-fit: contain;
+    padding: 0.25rem;
+  }
+}
+
+.publication-panel {
+  margin-top: 0.75rem;
+  padding: 0.85rem;
+  border-radius: 0.45rem;
+  background: var(--academic-surface, var(--global-code-bg-color));
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  > p:last-child,
+  > figure:last-child,
+  pre:last-child {
+    margin-bottom: 0;
+  }
+
+  pre {
+    overflow-x: auto;
+    font-size: 0.83rem;
+  }
+}
+
+.academic-news,
+.cv-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  > li {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--academic-line);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.academic-news time,
+.cv-timeline-meta {
+  color: var(--academic-muted);
+  font-size: 0.91rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.academic-download {
+  display: inline-flex;
+  gap: 0.52rem;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--academic-accent);
+  border-radius: 0.45rem;
+  background: var(--academic-accent-surface);
+  color: var(--academic-accent);
+  font-weight: 600;
+
+  &:hover {
+    color: var(--academic-accent);
+    text-underline-offset: 0.16em;
+  }
+}
+
+.cv-section {
+  margin-bottom: 2rem;
+  scroll-margin-top: 4.5rem;
+
+  h2 {
+    margin: 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--academic-line);
+    font-size: 1.5rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  .cv-timeline {
+    h3 {
+      margin: 0 0 0.22rem;
+      font-size: 1.04rem;
+      line-height: 1.35;
+      font-weight: 650;
+    }
+
+    p {
+      color: var(--academic-muted);
+    }
+  }
+
+  .cv-timeline-meta span {
+    display: block;
+    color: inherit;
+  }
+}
+
+@media (min-width: 575px) {
+  .academic-news > li,
+  .cv-timeline > li {
+    grid-template-columns: minmax(7rem, 0.2fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 720px) {
+  .publication-with-preview {
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 13.125rem);
+    gap: clamp(1.1rem, 4vw, 2.5rem);
+  }
+
+  .publication-preview {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .academic-profile-with-portrait {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem);
+  }
+
+  .academic-portrait {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .academic-portrait {
+    grid-row: 1;
+  }
+}

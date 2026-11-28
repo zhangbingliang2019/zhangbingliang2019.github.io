@@ -1,11 +1,9 @@
 ---
 layout: cv
 permalink: /cv/
-title: cv
+title: CV
+academic: true
 nav: true
 nav_order: 5
-cv_pdf: 
-description: 
-toc:
-  sidebar: left
+cv_pdf: CV_BingliangZhang.pdf
 ---
